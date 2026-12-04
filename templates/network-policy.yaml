@@ -12,6 +12,11 @@ spec:
     matchLabels:
       app.kubernetes.io/name: {{ .Values.rabbitmq.name }}
       app.kubernetes.io/component: rabbitmq
+  policyTypes:
+  - Ingress
+  {{- if .Values.rabbitmq.networkPolicy.egress }}
+  - Egress
+  {{- end }}
   ingress: {{- toYaml .Values.rabbitmq.networkPolicy.ingress | nindent 4 }}
   {{- if .Values.rabbitmq.networkPolicy.egress }}
   egress:
