@@ -37,6 +37,10 @@ rabbitmq:
     loadBalancerClass: ""
   ciliumNetworkPolicy:
     enabled: false
+  networkPolicy:
+    enabled: false
+    ingress: []
+    egress: []
 prober:
   enabled: false
   name: rabbitmq-prober
