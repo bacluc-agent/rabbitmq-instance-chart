@@ -1,0 +1,29 @@
+{{- if .Values.rabbitmq.monitoring.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Release.Name }}-rabbitmq
+  namespace: {{ .Release.Namespace }}
+spec:
+  endpoints:
+    - port: prometheus-tls
+      scheme: https
+      interval: 15s
+      scrapeTimeout: 14s
+      tlsConfig:
+        insecureSkipVerify: true
+    - port: prometheus-tls
+      scheme: https
+      path: /metrics/detailed
+      params:
+        family:
+          - queue_coarse_metrics
+          - queue_metrics
+      interval: 15s
+      scrapeTimeout: 14s
+      tlsConfig:
+        insecureSkipVerify: true
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: {{ .Values.rabbitmq.name }}
+{{- end }}

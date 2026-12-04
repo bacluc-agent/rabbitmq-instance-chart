@@ -1,5 +1,7 @@
 rabbitmq:
   enabled: true
+  monitoring:
+    enabled: false
   name: rabbitmq
   externalSecret: null
   image:

@@ -1,4 +1,6 @@
 rabbitmq:
+  monitoring:
+    enabled: true
   tls:
     enabled: true
     dnsNames:

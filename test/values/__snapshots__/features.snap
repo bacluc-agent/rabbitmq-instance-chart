@@ -386,3 +386,32 @@ spec:
     - sourceLabels: []
       targetLabel: instance
       replacement: 'rabbitmq-prober-service.monitoring.svc.cluster.local:8080'
+---
+# Source: rabbitmq-instance/templates/rabbitmq-servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: test-rabbitmq
+  namespace: rabbitmq
+spec:
+  endpoints:
+  - port: prometheus-tls
+    scheme: https
+    interval: 15s
+    scrapeTimeout: 14s
+    tlsConfig:
+      insecureSkipVerify: true
+  - port: prometheus-tls
+    scheme: https
+    path: /metrics/detailed
+    params:
+      family:
+      - queue_coarse_metrics
+      - queue_metrics
+    interval: 15s
+    scrapeTimeout: 14s
+    tlsConfig:
+      insecureSkipVerify: true
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: rabbitmq
