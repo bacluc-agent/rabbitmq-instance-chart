@@ -1,0 +1,50 @@
+# chartsnap: snapshot_version=v3
+---
+# Source: rabbitmq-instance/templates/additional-manifests.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-additional-manifest
+  namespace: rabbitmq
+data:
+  key: value
+---
+# Source: rabbitmq-instance/templates/rabbitmq-cluster.yaml
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: rabbitmq
+  namespace: rabbitmq
+spec:
+  rabbitmq:
+    additionalPlugins:
+    - rabbitmq_prometheus
+    additionalConfig: |
+      vm_memory_high_watermark.absolute = 3Gi
+  image: docker.io/library/rabbitmq:4.3.6-alpine
+  persistence:
+    storage: 3Gi
+  replicas: 1
+  resources:
+    limits:
+      cpu: "1"
+      memory: 3Gi
+    requests:
+      cpu: "1"
+      memory: 3Gi
+  service: {}
+  override:
+    statefulSet:
+      spec:
+        template:
+          spec:
+            containers: []
+            securityContext: {}
+            affinity:
+              podAntiAffinity:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/component: rabbitmq
+                      app.kubernetes.io/name: rabbitmq
+                  topologyKey: kubernetes.io/hostname
