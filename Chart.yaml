@@ -4,4 +4,4 @@ description: Helm chart for a RabbitMQ instance (RabbitmqCluster CR, prober, rou
 type: application
 version: 0.0.1
 # renovate: datasource=docker depName=rabbitmq
-appVersion: "4.3.6"
+appVersion: "4.3.6@sha256:3e5cc23235b0eb850f604e8ace10d9a9b6d05be3e36730e53522ee9ead707a9e"

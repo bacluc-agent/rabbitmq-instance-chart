@@ -21,7 +21,7 @@ spec:
     - rabbitmq_prometheus
     additionalConfig: |
       vm_memory_high_watermark.absolute = 3Gi
-  image: docker.io/library/rabbitmq:4.3.6-alpine
+  image: docker.io/library/rabbitmq:4.3.6@sha256:3e5cc23235b0eb850f604e8ace10d9a9b6d05be3e36730e53522ee9ead707a9e-alpine
   persistence:
     storage: 3Gi
   replicas: 1
