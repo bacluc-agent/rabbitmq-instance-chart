@@ -6,6 +6,9 @@ kind: ConfigMap
 metadata:
   name: test-additional-manifest
   namespace: rabbitmq
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 data:
   key: value
 ---
@@ -15,13 +18,16 @@ kind: RabbitmqCluster
 metadata:
   name: rabbitmq
   namespace: rabbitmq
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   rabbitmq:
     additionalPlugins:
     - rabbitmq_prometheus
     additionalConfig: |
       vm_memory_high_watermark.absolute = 3Gi
-  image: docker.io/library/rabbitmq:4.3.6@sha256:3e5cc23235b0eb850f604e8ace10d9a9b6d05be3e36730e53522ee9ead707a9e-alpine
+  image: '###DYNAMIC_FIELD###'
   persistence:
     storage: 3Gi
   replicas: 1

@@ -6,6 +6,9 @@ kind: ServiceAccount
 metadata:
   name: test-rabbitmq-lb-service-manager
   namespace: rabbitmq
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 ---
 # Source: rabbitmq-instance/templates/espejote-lb-service.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -76,6 +79,8 @@ metadata:
   namespace: rabbitmq
   labels:
     app: rabbitmq-prober
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   type: ClusterIP
   selector:
@@ -94,6 +99,8 @@ metadata:
   namespace: rabbitmq
   labels:
     app: rabbitmq-prober
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   replicas: 1
   minReadySeconds: 30
@@ -109,10 +116,12 @@ spec:
     metadata:
       labels:
         app: rabbitmq-prober
+        helm.sh/chart: '###DYNAMIC_FIELD###'
+        app.kubernetes.io/version: '###DYNAMIC_FIELD###'
     spec:
       containers:
       - name: prober
-        image: "ghcr.io/vshn/rabbitmq-instance-chart/prober:0.0.1"
+        image: "###DYNAMIC_FIELD###"
         env:
         - name: RABBITMQ_HOST
           valueFrom:
@@ -159,6 +168,7 @@ spec:
             path: /
             port: 8080
       restartPolicy: Always
+      initContainers: []
 ---
 # Source: rabbitmq-instance/templates/cilium-network-policy.yaml
 apiVersion: cilium.io/v2
@@ -297,13 +307,16 @@ kind: RabbitmqCluster
 metadata:
   name: rabbitmq
   namespace: rabbitmq
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   rabbitmq:
     additionalPlugins:
     - rabbitmq_prometheus
     additionalConfig: |
       vm_memory_high_watermark.absolute = 3Gi
-  image: docker.io/library/rabbitmq:4.3.6@sha256:3e5cc23235b0eb850f604e8ace10d9a9b6d05be3e36730e53522ee9ead707a9e-alpine
+  image: '###DYNAMIC_FIELD###'
   persistence:
     storage: 3Gi
   replicas: 1
@@ -374,6 +387,8 @@ metadata:
   namespace: rabbitmq
   labels:
     app: rabbitmq-prober
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   selector:
     matchLabels:
@@ -393,6 +408,9 @@ kind: ServiceMonitor
 metadata:
   name: test-rabbitmq
   namespace: rabbitmq
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
 spec:
   endpoints:
   - port: prometheus-tls
