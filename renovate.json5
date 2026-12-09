@@ -45,5 +45,14 @@
         "dependency",
       ],
     },
+    {
+      "matchDepNames": [
+        "rabbitmq",
+      ],
+      "group": {
+        "branchTopic": "rabbitmq-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
+      },
+      "separateMinorPatch": true
+    }
   ],
 }

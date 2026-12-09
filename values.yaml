@@ -7,6 +7,8 @@ rabbitmq:
   image:
     registry: docker.io
     image: library/rabbitmq
+    # can also be set to 0 that the operator uses the most recent version it knows.
+    # renovate: datasource=docker depName=rabbitmq
     version: "4.3.6@sha256:3e5cc23235b0eb850f604e8ace10d9a9b6d05be3e36730e53522ee9ead707a9e"
   plugins:
     - rabbitmq_prometheus
