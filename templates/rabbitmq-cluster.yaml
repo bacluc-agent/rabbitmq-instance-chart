@@ -14,7 +14,7 @@ spec:
       {{- with .Values.rabbitmq.additionalConfig }}
       {{ . | nindent 6 }}
       {{- end }}
-  image: {{ .Values.rabbitmq.image.registry }}/{{ .Values.rabbitmq.image.image }}:{{ .Values.rabbitmq.image.version | default .Chart.AppVersion }}-alpine
+  image: {{ .Values.rabbitmq.image.registry }}/{{ .Values.rabbitmq.image.image }}:{{ .Values.rabbitmq.image.version | default .Chart.AppVersion }}
   persistence:
     storage: {{ .Values.rabbitmq.persistence.storage }}
   replicas: {{ .Values.rabbitmq.replicas }}
