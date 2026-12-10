@@ -5,7 +5,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/./"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Z_]+[=:]\\s*\"?(?<currentValue>[0-9][\\w.-]*)\"?"
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Za-z_]+[=:]\\s*\"?(?<currentValue>[0-9][\\w.-]*)(@(?<currentDigest>[a-z0-9:]+))?\"?"
       ],
     }
   ],
@@ -49,9 +49,7 @@
       "matchDepNames": [
         "rabbitmq",
       ],
-      "group": {
-        "branchTopic": "rabbitmq-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
-      },
+      "branchTopic": "rabbitmq-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
       "separateMinorPatch": true
     }
   ],
